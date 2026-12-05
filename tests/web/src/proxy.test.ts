@@ -41,11 +41,6 @@ describe("extractSubdomain (proxy.ts)", () => {
     expect(extractSubdomain(request("https://www.example.com/"))).toBeNull();
     expect(extractSubdomain(request("https://acme.other.com/"))).toBeNull();
   });
-
-  it("keeps upstream's Vercel preview convention (tenant---branch.vercel.app)", async () => {
-    const { extractSubdomain } = await import("@/proxy");
-    expect(extractSubdomain(request("https://acme---feature-x.vercel.app/"))).toBe("acme");
-  });
 });
 
 describe("proxy (proxy.ts)", () => {

@@ -121,8 +121,9 @@ Authentication on `/admin` (upstream's `TODO`; Cloudflare Access is the
 zero-code gate), the zone and its wildcard record and route (the owner's
 step after a bootstrap; until then tenants are paths, §8b),
 Cloudflare for SaaS custom hostnames, per-tenant content beyond the emoji,
-and Vercel preview deployments (the `tenant---branch.vercel.app` branch of
-`extractSubdomain` stays as written and is simply never true here).
+and upstream's preview-deployment hostnames (`tenant---branch` on its host's
+preview domain): `extractSubdomain` no longer reads them, since no
+deployment here has one.
 
 ## 8. The rejected alternative: a Durable Object per tenant
 
